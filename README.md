@@ -2,6 +2,8 @@ PowerBuilder Foundation Classes
 
 To get the PBLs, fork the project into your own workspace and then do a Connect to Workspace from the PowerBuilder IDE.  That will download all the source and create the PBLs with the latest changes.
 
+The PBLs are not kept in the repository. PowerBuilder 2022 and later generate them from the source in `ws_objects` when you Connect to Workspace (tick "Regenerate all PBLs with the source code after download"), or you can create them with `tools\build.ps1 -All -NoBuild` (see below).
+
 <img width="802" height="91" alt="image" src="https://github.com/user-attachments/assets/9948fd63-e0dc-4406-9653-6027cc51effc" />
 
 Once you have forked the project your copy will show you when we have made additional changes and you can sync your fork to update your copy.
@@ -22,7 +24,7 @@ The help files are not included in this repository.  Each one is published as a 
 
 ## Building from the command line
 
-`tools\build.ps1` (PowerShell 7) refreshes the PBLs from the source in `ws_objects`, the same as the IDE's refresh, and then builds targets, without opening the IDE. It uses PowerBuilder 2022's PBAutoBuild (`pbautobuild220.exe`) for the refresh and its PBC compiler (`pbc220.exe`) for the build. Close PowerBuilder first, because the IDE keeps the PBLs open.
+`tools\build.ps1` (PowerShell 7) refreshes the PBLs from the source in `ws_objects` (creating any that are missing), the same as the IDE's refresh, and then builds targets, without opening the IDE. It uses PowerBuilder 2022's PBAutoBuild (`pbautobuild220.exe`) for the refresh and its PBC compiler (`pbc220.exe`) for the build. Close PowerBuilder first, because the IDE keeps the PBLs open.
 
 ```
 pwsh -File tools\build.ps1                                          # refresh and build the PEAT demo
