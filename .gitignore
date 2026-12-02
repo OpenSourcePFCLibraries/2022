@@ -1,2 +1,8 @@
 # Output of tools/build.ps1
 /build/
+
+# Binary PowerBuilder libraries: from PowerBuilder 2022 on, Connect to Workspace
+# generates them from ws_objects, and tools/build.ps1 creates or refreshes them.
+# A PBL kept in git falls behind ws_objects and still holds objects later
+# deleted from it, which a refresh into that PBL brings back.
+*.pbl
